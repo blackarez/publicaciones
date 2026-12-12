@@ -7,7 +7,8 @@ const notas = defineCollection({
     titulo: z.string().optional(),
     Host: z.string().optional(),
     Imagen: z.string().optional(),
-    description: z.string().optional()
+    description: z.string().optional(),
+    tags: z.array(z.string()).nullable().optional(),
   }),
 });
 
