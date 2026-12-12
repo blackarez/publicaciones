@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+
+const notas = (await getCollection('notas', ({ data }) => data));
+console.log(notas)
+---
+
+<h1>Notas</h1>
+<ul>
+  {notas.map((nota) => (
+    <li>
+      <a href={`/notas/${nota.id}/`}>{nota.data.titulo}</a>
+    </li>
+  ))}
+</ul>
