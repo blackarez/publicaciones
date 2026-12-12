@@ -1,7 +1,11 @@
 ---
 import '../styles/global.css';
+import { url } from '../utils/url';
 
-const currentPath = Astro.url.pathname;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const currentPath = Astro.url.pathname.startsWith(basePath)
+	? Astro.url.pathname.slice(basePath.length) || '/'
+	: Astro.url.pathname;
 const linkClass =
 	'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200';
 const inactiveLinkClass = 'text-slate-300 hover:bg-slate-800 hover:text-white';
@@ -13,8 +17,8 @@ const activeLinkClass = 'bg-orange-300 text-slate-950 shadow-sm shadow-orange-30
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+		<link rel="icon" href={url('/favicon.ico')} />
 		<meta name="generator" content={Astro.generator} />
 		<title>Publicaciones</title>
 	</head>
@@ -29,7 +33,7 @@ const activeLinkClass = 'bg-orange-300 text-slate-950 shadow-sm shadow-orange-30
 				</span>
 				<div class="flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900 p-1">
 					<a
-						href="/"
+						href={url('/')}
 						class:list={[
 							linkClass,
 							currentPath === '/' ? activeLinkClass : inactiveLinkClass,
@@ -39,7 +43,7 @@ const activeLinkClass = 'bg-orange-300 text-slate-950 shadow-sm shadow-orange-30
 						Inicio
 					</a>
 					<a
-						href="/publicaciones/"
+						href={url('/publicaciones/')}
 						class:list={[
 							linkClass,
 							currentPath.startsWith('/publicaciones')

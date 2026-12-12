@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import { obtenerTituloNota } from '../../utils/notas';
+import { url } from '../../utils/url';
 
 const notas = await getCollection('notas');
 ---
@@ -34,7 +35,7 @@ const notas = await getCollection('notas');
             <li>
               <a
                 class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-orange-400 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600"
-                href={`/publicaciones/${nota.id}/`}
+                href={url(`/publicaciones/${nota.id}/`)}
               >
                 {nota.data.Imagen && (
                   <div class="aspect-video w-full overflow-hidden bg-slate-100">
