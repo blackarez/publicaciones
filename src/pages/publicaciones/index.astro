@@ -11,7 +11,7 @@ const notas = await getCollection("notas", ({ data }) => data);
   <ul>
     {notas.map((nota) => (
       <li>
-        <a href={`/publicaciones/${nota.id}/`}>{nota.data.titulo}</a>
+        <a class="text-orange-500 hover:text-orange-700 rounded-full px-4 py-2 text-sm" href={`/publicaciones/${nota.id}/`}>{nota.data.titulo}</a>
       </li>
     ))}
   </ul>

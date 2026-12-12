@@ -5,7 +5,7 @@ const currentPath = Astro.url.pathname;
 const linkClass =
 	'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200';
 const inactiveLinkClass = 'text-slate-300 hover:bg-slate-800 hover:text-white';
-const activeLinkClass = 'bg-cyan-400 text-slate-950 shadow-sm shadow-cyan-400/20';
+const activeLinkClass = 'bg-orange-300 text-slate-950 shadow-sm shadow-orange-300/20';
 ---
 
 <!doctype html>
@@ -18,14 +18,14 @@ const activeLinkClass = 'bg-cyan-400 text-slate-950 shadow-sm shadow-cyan-400/20
 		<meta name="generator" content={Astro.generator} />
 		<title>Publicaciones</title>
 	</head>
-	<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+	<body class="min-h-screen bg-slate-200 text-slate-900 antialiased">
 		<header class="sticky top-0 z-10 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
 			<nav
 				aria-label="Navegación principal"
 				class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
 			>
 				<span class="text-sm font-bold tracking-[0.18em] text-slate-200 uppercase">
-					Astro Markdown
+					Publicaciones
 				</span>
 				<div class="flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900 p-1">
 					<a
