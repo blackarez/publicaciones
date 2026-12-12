@@ -1,3 +1,13 @@
+---
+import '../styles/global.css';
+
+const currentPath = Astro.url.pathname;
+const linkClass =
+	'rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200';
+const inactiveLinkClass = 'text-slate-300 hover:bg-slate-800 hover:text-white';
+const activeLinkClass = 'bg-cyan-400 text-slate-950 shadow-sm shadow-cyan-400/20';
+---
+
 <!doctype html>
 <html lang="es">
 	<head>
@@ -6,29 +16,47 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>Publicaciones</title>
 	</head>
-	<body>
-		<nav aria-label="Navegación principal">
-			<a href="/">Home</a>
-			<a href="/publicaciones/">Publicaciones</a>
-		</nav>
-		<slot />
+	<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+		<header class="sticky top-0 z-10 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur">
+			<nav
+				aria-label="Navegación principal"
+				class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+			>
+				<span class="text-sm font-bold tracking-[0.18em] text-slate-200 uppercase">
+					Astro Markdown
+				</span>
+				<div class="flex items-center gap-1 rounded-full border border-slate-800 bg-slate-900 p-1">
+					<a
+						href="/"
+						class:list={[
+							linkClass,
+							currentPath === '/' ? activeLinkClass : inactiveLinkClass,
+						]}
+						aria-current={currentPath === '/' ? 'page' : undefined}
+					>
+						Inicio
+					</a>
+					<a
+						href="/publicaciones/"
+						class:list={[
+							linkClass,
+							currentPath.startsWith('/publicaciones')
+								? activeLinkClass
+								: inactiveLinkClass,
+						]}
+						aria-current={
+							currentPath.startsWith('/publicaciones') ? 'page' : undefined
+						}
+					>
+						Publicaciones
+					</a>
+				</div>
+			</nav>
+		</header>
+		<main class="mx-auto max-w-6xl px-6 py-10">
+			<slot />
+		</main>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		padding: 10px;
-		width: 100%;
-		height: 100%;
-	}
-
-	nav {
-		display: flex;
-		gap: 1rem;
-		margin-bottom: 2rem;
-	}
-</style>
