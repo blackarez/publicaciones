@@ -1,18 +1,54 @@
 ---
-import { getCollection } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
 
-const notas = await getCollection("notas", ({ data }) => data);
+const notas = await getCollection('notas');
 ---
 
 <Layout>
-  <h1>Publicaciones</h1>
-  <h2>Notas</h2>
-  <ul>
-    {notas.map((nota) => (
-      <li>
-        <a class="text-orange-500 hover:text-orange-700 rounded-full px-4 py-2 text-sm" href={`/publicaciones/${nota.id}/`}>{nota.data.titulo}</a>
-      </li>
-    ))}
-  </ul>
+  <section class="mx-auto max-w-5xl">
+    <header class="mb-10 max-w-2xl">
+      <p class="mb-3 text-sm font-semibold tracking-[0.18em] text-orange-700 uppercase">
+        Biblioteca
+      </p>
+      <h1 class="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
+        Publicaciones
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-slate-600">
+        Ideas, notas y recursos para explorar. Hay {notas.length} publicaciones disponibles.
+      </p>
+    </header>
+
+    {notas.length > 0 ? (
+      <ul class="grid gap-5 sm:grid-cols-2">
+        {notas.map((nota) => (
+          <li>
+            <a
+              class="group flex h-full items-center justify-between gap-6 rounded-2xl border border-slate-300/80 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-orange-400 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600"
+              href={`/publicaciones/${nota.id}/`}
+            >
+              <div>
+                <p class="mb-3 text-xs font-semibold tracking-[0.16em] text-orange-700 uppercase">
+                  Nota
+                </p>
+                <h2 class="text-xl font-semibold leading-snug text-slate-900 group-hover:text-orange-800">
+                  {nota.data.titulo}
+                </h2>
+              </div>
+              <span
+                aria-hidden="true"
+                class="shrink-0 text-2xl text-orange-600 transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="rounded-2xl border border-dashed border-slate-400 bg-white/70 p-8 text-slate-600">
+        Todavía no hay publicaciones.
+      </p>
+    )}
+  </section>
 </Layout>
