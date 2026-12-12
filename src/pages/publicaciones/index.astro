@@ -3,7 +3,6 @@ import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 
 const notas = await getCollection("notas", ({ data }) => data);
-console.log(notas);
 ---
 
 <Layout>
@@ -12,7 +11,7 @@ console.log(notas);
   <ul>
     {notas.map((nota) => (
       <li>
-        <a href={`/notas/${nota.id}/`}>{nota.data.titulo}</a>
+        <a href={`/publicaciones/${nota.id}/`}>{nota.data.titulo}</a>
       </li>
     ))}
   </ul>
