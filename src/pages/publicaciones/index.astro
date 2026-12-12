@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import { obtenerTituloNota } from '../../utils/notas';
 
 const notas = await getCollection('notas');
 ---
@@ -32,7 +33,7 @@ const notas = await getCollection('notas');
                   Nota
                 </p>
                 <h2 class="text-xl font-semibold leading-snug text-slate-900 group-hover:text-orange-800">
-                  {nota.data.titulo}
+                  {obtenerTituloNota(nota)}
                 </h2>
               </div>
               <span

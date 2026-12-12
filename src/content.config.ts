@@ -4,7 +4,7 @@ import { glob } from 'astro/loaders';
 const notas = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notas' }),
   schema: z.object({
-    titulo: z.string(),
+    titulo: z.string().optional(),
   }),
 });
 
