@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 const { nota } = Astro.props;
 const { Content } = await render(nota);
 const titulo = obtenerTituloNota(nota);
+const tags = nota.data.tags?.filter((tag) => tag.trim().length > 0) ?? [];
 ---
 
 <Layout>
@@ -26,14 +27,40 @@ const titulo = obtenerTituloNota(nota);
       Todas las publicaciones
     </a>
 
-    <header class="mb-8 border-b border-slate-300 pb-8">
-      <p class="mb-3 text-sm font-semibold tracking-[0.18em] text-orange-700 uppercase">
-        Publicación
-      </p>
-      <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
-        {titulo}
-      </h1>
-    </header>
+    <div class="mb-8 flex flex-col gap-6 border-b border-slate-300 pb-8 sm:flex-row sm:items-start sm:justify-between">
+      {nota.data.Imagen && nota.data.Url && (
+        <a
+          class="group h-[200px] w-[200px] shrink-0 self-center overflow-hidden rounded-2xl border border-slate-300/80 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-600 sm:self-start"
+          href={nota.data.Url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Abrir publicación externa: ${titulo} (se abre en una pestaña nueva)`}
+        >
+          <img
+            class="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+            src={nota.data.Imagen}
+            alt={`Imagen de ${titulo}`}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      )}
+
+      <header class="min-w-0 flex-1">
+        <h1 class="text-3xl font-bold leading-tight tracking-tight text-slate-950 sm:text-4xl">
+          {titulo}
+        </h1>
+        {tags.length > 0 && (
+          <ul aria-label="Etiquetas" class="mt-5 flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <li class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-sm font-medium text-orange-800">
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+      </header>
+    </div>
 
     <div class="markdown-content rounded-2xl border border-slate-300/80 bg-white px-6 py-8 shadow-sm sm:px-10">
       <Content />

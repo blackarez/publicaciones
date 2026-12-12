@@ -25,9 +25,10 @@ const notas = await getCollection('notas');
     </header>
 
     {notas.length > 0 ? (
-      <ul class="grid gap-5 sm:grid-cols-2">
+      <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {notas.map((nota) => {
           const tags = nota.data.tags?.filter((tag) => tag.trim().length > 0) ?? [];
+          const descripcion = nota.data.description?.trim();
 
           return (
             <li>
@@ -54,6 +55,11 @@ const notas = await getCollection('notas');
                     <h2 class="font-semibold leading-snug text-slate-900 group-hover:text-orange-800">
                       {obtenerTituloNota(nota)}
                     </h2>
+                    {descripcion && (
+                      <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                        {descripcion}
+                      </p>
+                    )}
                     {nota.data.Host && (
                       <p class="mt-3 inline-block rounded-full bg-orange-100/50 px-3 py-1 text-sm font-medium text-orange-800">
                         <span class="text-slate-900">Página:</span> {nota.data.Host}
