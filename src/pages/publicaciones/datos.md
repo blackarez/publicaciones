@@ -1,5 +1,6 @@
 ---
 titulo: "Nota 1"
+layout: ../../layouts/Layout.astro
 ---
 
 # Nota 1
