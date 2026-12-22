@@ -1,14 +1,14 @@
 ---
-Tipo: "Entretenimiento"
-Categoria_Entre: "Predeterminada"
-Url: "https://www.youtube.com/watch?v=BKWvHwUGIMA"
-description: "Los bancos más grandes del planeta, las 500 supercomputadoras más potentes del mundo, la nube y hasta Microsoft corren sobre Linux… pero en casa casi todos seguimos usando Windows o Mac. En este docum"
-Imagen: "https://www.youtube.com/img/desktop/yt_1200.png"
+Tipo: Entretenimiento
+Categoria_Entre: Predeterminada
+Url: https://www.youtube.com/watch?v=BKWvHwUGIMA
+description: Los bancos más grandes del planeta, las 500 supercomputadoras más potentes del mundo, la nube y hasta Microsoft corren sobre Linux… pero en casa casi todos seguimos usando Windows o Mac. En este docum
+Imagen: https://i.ytimg.com/vi/BKWvHwUGIMA/maxresdefault.jpg
 Host: "youtube.com "
 Etiquetas:
-  - "clippings"
+  - clippings
 Idiomas:
-  - "Español"
+  - Español
 tags:
   - "#Entretenimiento/youtube/Grupo_JR"
 ---

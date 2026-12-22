@@ -1,14 +1,14 @@
 ---
-Tipo: "Entretenimiento"
-Categoria_Entre: "Predeterminada"
-Url: "https://www.youtube.com/watch?v=n_wC3gMLIQE"
-description: "Elegir el núcleo de nuestros sistemas tiene una importancia clave en el panorama actual. Nuestra elección va a marcar todo el ciclo de vida de nuestros datos, asi comoy la seguridad y soberanía de los"
-Imagen: "https://i.ytimg.com/vi/XHbQjSMYNbg/maxresdefault.jpg"
+Tipo: Entretenimiento
+Categoria_Entre: Predeterminada
+Url: https://www.youtube.com/watch?v=n_wC3gMLIQE
+description: Elegir el núcleo de nuestros sistemas tiene una importancia clave en el panorama actual. Nuestra elección va a marcar todo el ciclo de vida de nuestros datos, asi comoy la seguridad y soberanía de los
+Imagen: https://i.ytimg.com/vi/n_wC3gMLIQE/maxresdefault.jpg
 Host: "youtube.com "
 Etiquetas:
-  - "clippings"
+  - clippings
 Idiomas:
-  - "Español"
+  - Español
 tags:
   - "#Entretenimiento/youtube/ASNetworking"
 ---

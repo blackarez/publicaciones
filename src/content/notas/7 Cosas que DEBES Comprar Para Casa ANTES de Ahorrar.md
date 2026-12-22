@@ -3,7 +3,7 @@ Tipo: Entretenimiento
 Categoria_Entre: Predeterminada
 Url: https://www.youtube.com/watch?v=9B-mr2aMXqA
 description: "En este vídeo descubrimos qué cosas debes comprar para casa antes de empezar a ahorrar, porque no son un gasto: protegen tu dinero. Todo con datos de organizaciones de consumidores, agencias de energí"
-Imagen: https://i.ytimg.com/vi/VDRz0_oi0wQ/oar2.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLAF2DixNjqxrIoHQj4OwP4spIWiCw
+Imagen: https://i.ytimg.com/vi/9B-mr2aMXqA/maxresdefault.jpg
 Host: "youtube.com "
 Etiquetas:
   - clippings
