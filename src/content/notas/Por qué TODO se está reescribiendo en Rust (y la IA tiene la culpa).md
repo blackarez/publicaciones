@@ -1,0 +1,94 @@
+---
+Tipo: Entretenimiento
+Categoria_Entre: Predeterminada
+Url: https://www.youtube.com/watch?v=nqq3bwDmJNk
+description: "► Mi Academia de Ciencias de la Computación: https://link.bettatech.net/academiaSígueme en https://www.instagram.com/betta_tech/✉️  CONTACTO PROFESIONAL:► Respuesta no garantizada: bettatechyt@gm"
+Imagen: https://i.ytimg.com/vi/nqq3bwDmJNk/maxresdefault.jpg
+Host: "youtube.com "
+Etiquetas:
+  - clippings
+Idiomas:
+  - Español
+tags:
+  - "#Entretenimiento/youtube/BettaTech"
+---
+
+![](https://www.youtube.com/watch?v=nqq3bwDmJNk)
+# Resumen IA
+
+El video analiza por qué muchos proyectos de software importantes, como _Laravel_ o _Bun_, se están reescribiendo en **Rust** ([0:00](https://www.youtube.com/watch?t=0s)-[1:15](https://www.youtube.com/watch?t=75s)), destacando cómo la **inteligencia artificial** ha impulsado esta tendencia al facilitar el aprendizaje de un lenguaje complejo ([6:50](https://www.youtube.com/watch?t=410s)-[7:25](https://www.youtube.com/watch?t=445s)).
+
+Los puntos principales cubiertos hasta el momento son:
+
+- **Seguridad de memoria:** A diferencia de lenguajes que usan recolectores de basura (_garbage collectors_), _Rust_ garantiza la seguridad de memoria mediante restricciones estrictas de diseño, como el **ownership** (propiedad) y el **borrow checker** (sistema de préstamos) ([1:50](https://www.youtube.com/watch?t=110s)-[5:55](https://www.youtube.com/watch?t=355s)).
+- **Filosofía de Rust:** _Rust_ impide errores de memoria desde el compilador en lugar de gestionarlos en tiempo de ejecución, lo que exige que los programadores sigan reglas rigurosas para que los datos tengan un único dueño ([4:05](https://www.youtube.com/watch?t=245s)-[6:15](https://www.youtube.com/watch?t=375s)).
+- **El papel de la IA:** La curva de aprendizaje técnica de _Rust_ ya no es una barrera tan alta porque las herramientas de IA pueden manejar la sintaxis compleja y utilizar el potente compilador de _Rust_ para obtener un _feedback loop_ rápido y preciso, asegurando que el código sea correcto y seguro ([7:00](https://www.youtube.com/watch?t=420s)-[9:00](https://www.youtube.com/watch?t=540s)).
+## Transcript
+
+**0:00** · Hace unos días, Laravel, uno de los frameworks más utilizados de PHP, presentó una nueva versión, una versión escrita en Rust. Y no es el único proyecto que ha pasado por ese camino.
+
+**0:10** · En los últimos años, un montón de proyectos muy conocidos han pasado a ser reescritos completamente en este lenguaje de programación. El hecho de reescribir cosas en Rust ya era un meme antes de la inteligencia artificial, pero parece ser que la IA ha acelerado todo el proceso. La pregunta es, ¿por qué? ¿Qué hace a Rust tan especial? ¿Por qué ahora que los agentes de inteligencia artificial escriben código, casi todo acaba siendo reescrito en Rust?
+
+**0:34** · En el ejemplo de Laravel se ve que el hecho de reescribir Laravel directamente en Rust ha hecho \[música\] que tengamos una versión que va más rápido. Algunos benchmarks, que me atreveré a decir que son relativamente simples, dicen que la versión reescrita en Rust es 18 veces más rápida que la versión original y que además consume menos RAM. Y como digo, no solo Laravel, también pasó algo parecido con Bun. Bun, uno de los runtimes de JavaScript, \[música\] también fue reescrito en Rust, según dicen, con un montón de agentes de CloudCode trabajando en paralelo.
+
+**1:05** · E incluso en Microsoft parece ser que hay un movimiento para eliminar código de C y C++ en favor de Rust. Entonces, hay un montón de movimiento a favor de este lenguaje ahora incluso con el uso de inteligencia artificial. Pero volvemos a la pregunta original, ¿por qué? Y no solamente por qué reescribir, sino por qué Rust. Si la idea era utilizar un lenguaje compilado, podrían haber utilizado Go o C o C++, pero no, escogieron precisamente Rust. La respuesta tiene dos partes.
+
+**1:32** · La propia filosofía del lenguaje de programación Rust, las herramientas y lo que te permite y lo que no te permite hacer, y segundo, el compilador de Rust, que hace que trabajar con agentes de IA sea muy sencillo. Volvemos con lo primero. Rust tiene una filosofía muy particular a la hora de definir su lenguaje de programación. Y es que es un lenguaje de programación que se enfoca en tener la memoria segura.
+
+**1:57** · Si has trabajado en C o C++, sabrás que muchas veces la mayoría de bugs que ocurren cuando el proyecto va creciendo no son por fallas de programación o fallas de dominio, son por fallas de memoria. Por ejemplo, imagínate que tú tienes un vector, una lista de números y sabes que vas a tener siempre 1000 números. Esto es lo que podríamos entender como la memoria.
+
+**2:17** · Por errores a la hora de programar, por problemas, por overflow, por ciertos bugs que pueden ir apareciendo a lo largo del tiempo, puede llegar a ocurrir que te salgas de este rango de 1000 números y que intentes leer un número en la posición 1001. Esto puede parecer algo muy tonto, pero lo que acaba ocurriendo es que tu programa acaba haciendo cosas innecesarias, cosas erróneas o incluso peor, accediendo a posiciones de memoria que pertenecerían a otros programas o a otros procesos.
+
+**2:45** · Estos bugs no son nuevos, llevan existiendo durante decenas de años. De hecho, si has jugado a la Game Boy, por ejemplo, has jugado a Pokémon o a otros videojuegos, la mayoría de hacks o de trucos que había, por ejemplo, para obtener a Mew en el Pokémon Amarillo, pasaban por jugar con la memoria. Como lees números fuera de la memoria y por lo tanto estás leyendo números que quizás no tienen sentido para el programa, lo que acabas haciendo es que, por ejemplo, si tú tenías los Pokémon entre el uno y entre el 150, acabes leyendo el número 151 y por lo tanto te acabe apareciendo Mew.
+
+**3:16** · Y es que trabajar con memoria siempre ha sido muy complicado, sobre todo en C y en C++, en los que tienes que ir reservando la memoria explícitamente, tienes que ir liberando la memoria y es por ello que existe \[música\] un concepto que apareció posteriormente en lenguajes un poquito más avanzados, como por ejemplo Java o Go, que es el concepto del garbage collector, el recolector de basura. Si yo no puedo hacer que un humano esté vigilando la memoria porque es complejo y genera bugs, voy a añadir un proceso paralelo, un garbage collector que esté vigilando la memoria y se encargue de limpiar cuando toque.
+
+**3:48** · Es por esto que la mayoría de lenguajes de programación modernos, incluso compilados, Go, Java, ya lo hemos dicho, utilizan garbage collector. Ahora bien, Rust tiene una filosofía diferente. Rust llegó y dijo, yo no voy a meter un proceso aparte que esté limpiando la memoria cada X tiempo para asegurarme de que el humano no hace errores. Lo que voy a hacer es prohibir explícitamente que el humano pueda hacer nada que mínimamente se asemeje \[música\] a un error.
+
+**4:13** · Es decir, le voy a quitar libertades al programador, le voy a obligar a adecuarse a mi framework, que es un framework pensado para que nunca te puedas salir de \[música\] la memoria."
+
+**4:23** · Para conseguir esto, Rust añade una serie de restricciones. Una serie \[música\] de restricciones que generan sistemas que tienes que conocer cuando quieres programar en Rust, que se conocen como sistema de ownership y sistema de préstamo o de borrow checker.
+
+**4:38** · Retrocedamos un poquito para acabarlo de entender. Habíamos dicho que el problema original era que tú podías tener un espacio de memoria, una serie de números, tenía tu cajita desastre con los números con los que podías jugar y que podías tener muchos problemas si por lo que fuera empezabas a salirte de la cajita, porque empezabas a tocar números que no debías tocar o a leer números que no debías leer. Pues Rust lo que hace es agarrar esta cajita, levantarte paredes de 40 m hacia el cielo para evitar que hagas lo que hagas te puedas salir.
+
+**5:05** · Y que si por lo que sea necesitas agarrar un numerito y sacarlo fuera de la caja, por lo que sea, vas a tener que picar a una puerta y pedir permiso. Esto es lo que se conoce como ownership y borrow checker. Así explicado un poquito más técnico. Lo que hace Rust es que cada valor que tú quieres utilizar va a tener un único dueño. Antes, cuando tú te salías de la cajita, estabas leyendo información de otro dueño, para entendernos, ¿no? De otro sitio de memoria en el que no deberías estar.
+
+**5:32** · Pues en Rust esto no puede ser porque cada número tiene solamente un único dueño. Y si tú quieres dar ese número, por ejemplo, a una función o a otra posición de mi programa para que pueda hacer cosas con él, tienes que explícitamente prestarle, por eso se llama borrow checker, la ownership o digamos la posesión de ese número. De esta manera, Rust en todo momento sabe quién tiene permiso y quién no tiene permiso para leer cada posición de memoria, cada dato particular.
+
+**5:59** · Hay una serie de reglas que se aseguran de que tú tú hacer de forma segura y estos préstamos. \[música\] Pero en definitiva, al tener raster el control de lo que está pasando exactamente con todos los números, te puede asegurar de que la memoria siempre va a ser \[música\] correcta. Ese es el gran potencial de Rust. Ahora bien, todas esas restricciones y todos esos límites añaden una serie de reglas que tú como desarrollador deberías conocer si quieres escribir código Rust correctamente.
+
+**6:24** · Y esto es lo que hace también que la sintaxis de Rust pueda ser un poquito intimidante, porque acabas teniendo conceptos que en otros lenguajes de programación nunca has visto antes, porque es lo gestionan mediante recolectores de basura. Esta dificultad añadida a la hora de programar en Rust, lo que hacía era opacar un poquito todas las bondades en seguridad y gestión de memoria que te ofrecían. Era una curva de aprendizaje muy alta que requería mucho tiempo, mucho entreno, muchas prácticas para poder ser eficiente escribiendo ese lenguaje de programación.
+
+**6:53** · Y todo ello, insisto, para que el programa acabe haciendo cosas muy parecidas a lo que ya hacen programas en Go, en PHP o en JavaScript. Ahora bien, ¿y si quien tiene que hacer esa curva de aprendizaje, si quien tiene que aprender la sintaxis compleja que tiene Rust ya no eres tú, sino que es la inteligencia artificial? Y es que aquí está la clave de todo esto. La inteligencia artificial, al sacarnos la carga de aprender la sintaxis, ha hecho que escribir en Rust sea, entre comillas, un paseo.
+
+**7:20** · La IA ya paga el peaje de aprender la sintaxis y aprender a programar en un lenguaje que a primera vista parece complejo de aprender. Y además, Rust tiene otra cosa muy buena que hace que la IA sea especialmente buena en este tipo de lenguajes, y es su compilador. La mayoría de discusiones que hay hoy en día sobre el uso de la inteligencia artificial se pueden resumir en un solo concepto. Que si testing, que si evaluaciones, que si yo no leo el código, pero necesito tener guardarraíles que evalúen todo lo que hace la IA, que si necesito estar comprobando la correcteza. Déjate de historias.
+
+**7:52** · Lo básico para trabajar con IA y que resume todo esto es el feedback loop. Es decir, cuánto tarda la inteligencia artificial en darse cuenta de que la está Es el resumen rápido. Toda la discusión y todo el ruido que haya sobre la IA buscan resolver este problema. Y Rust lo resuelve muy bien, porque Rust tiene una cosa, que es el compilador, que siempre ha devuelto errores, ha devuelto mensajes de error muy bien explicados.
+
+**8:16** · En muchos compiladores, por ejemplo, C++ o incluso en transpiladores tipo TypeScript, los errores son un poco crípticos y no te acaban de dar la razón real por la que algo está fallando o por la que algo no compila. Ahora bien, Rust, por cómo está construido, como tiene visión de dónde está cada dato y de las cosas que estás intentando hacer, tiene mensajes de error muy descriptivos.
+
+**8:35** · Rust es capaz de decirte que este programa no va a compilar porque esta variable se la estás dejando a esta función en dos puntos diferentes de tu código que quizá tú ni habías pensado y que eso va a dar un problema porque va a dar un problema de memoria porque vas a tener dos procesos en paralelo intentando escribir sobre la misma variable. Y eso te lo va a explicar muy bien.
+
+**8:53** · Por eso, si añades que en la inteligencia artificial tiene una herramienta tan potente como el compilador de Rust, que le permite programar y el propio compilador rapidísimamente le va a decir, "Eh, estás haciendo algo mal porque esto es inseguro", le estás dando a la IA un superpoder, porque va a ser capaz de leer ese mensaje de error y retroalimentarse y hacer un programa correcto mucho más rápido que lo que haría un programa en JavaScript o en Python, en los que muchas veces para comprobar la corrección tiene que también escribir un test y ejecutar una prueba. Aquí no. Aquí Rust directamente le dice, "Eh, esto no se puede hacer."
+
+**9:26** · Entonces, quizá la pregunta que nos viene a la cabeza es, okay, Martí, si Rust es tan bueno y ya no tengo que escribirlo aunque sea complejo, me lo hace la IA y además la IA lo escribe bien porque tiene este bucle de feedback, ¿por qué no traspasamos todo a Rust? Y bueno, es un poquito lo que está pasando. Todo el mundo está como loco reescribiendo todo lo que ve en Rust, pero muchas veces no siempre es la mejor solución. Un ejemplo claro es el transpilador de TypeScript. Hace un tiempo, el transpilador de TypeScript, que estaba escrito originalmente en TypeScript, fue reescrito en Go.
+
+**9:52** · La explicación que se dio de por qué fue reescrito en Go y no, por ejemplo, en Rust, fue que la filosofía de Rust es tan distinta a la hora de diseñar los programas con respecto a sus hegemónicos, como por ejemplo TypeScript, que para reescribirlo en Rust no bastaba solamente con hacer una reescritura uno a uno, no bastaba simplemente con traducir la sintaxis, se tenía que repensar el funcionamiento del transpilador.
+
+**10:18** · En cambio, para transformarlo a Go, que tenía unas características mucho más parecidas, por ejemplo, se podían asegurar de que este mapeo, esta traducción ocurría de una manera mucho más sencilla, pudiendo incluso comprobar que el código generado en Go era equivalente al código generado en TypeScript. Es decir, querían hacer una reescritura, no querían hacer un rediseño de todo el compilador, porque eso añadiría muchísimos más riesgos además. Esta es otra razón por las que otros proyectos que se han acabado también migrando a Rust están llenos de lo que se conoce como unsafe.
+
+**10:48** · Habíamos dicho que Rust te añade unas paredes gigantescas que evitan que tú, por ejemplo, puedas hacer cosas raras con la memoria, pero si tú le dices, oye, voy a hacer algo que no es seguro, Rust te llega a permitir, te llega a abrir una puerta para que lo puedas hacer. ¿Qué pasa? Que muchas veces la inteligencia artificial, en vez de tomar el camino de repensar cómo se debería plantear una nueva arquitectura o un nuevo diseño del software para adaptarlo a Rust, lo que dice es, quiero hacer esto que lo hace el código original, por ejemplo, tocando datos de una posición de memoria directamente que no debería poder hacer.
+
+**11:21** · Rust no me deja, pero en vez de replantear cómo lo voy a hacer, directamente exploto, ¿no? la puerta esta que me da Rust para hacer código no seguro y relleno todo el código con la palabra unsafe. Esta es una de las críticas principales que han tenido muchas reescrituras en Rust, que dicen que realmente están utilizando Rust por postureo, porque todo lo que hacen es no seguro. Pero bueno, eso que quede a juicio de cada uno. Entonces, pensando un poquito en qué significa todo esto para los desarrolladores, para ti y para mí, ¿necesitaríamos aprender Rust mañana? ¿Va a ser el único lenguaje de programación que va a sobrevivir?
+
+**11:52** · Aquí me atrevería a decir que hay matices. Sí que es cierto que hay mucha discusión ahora con el auge de la inteligencia artificial de que ciertos lenguajes de programación, como por ejemplo Python, que históricamente habían sido muy endiosados por su facilidad de sintaxis, por su aprendizaje, ¿no? Porque una persona podía entender el código directamente, pues están perdiendo un poco de fuelle. Incluso algunos mensajes dicen que los lenguajes interpretados, los que no son compilados, van a perder también mucho protagonismo en la época de la inteligencia artificial. Yo sinceramente no lo creo así.
+
+**12:22** · Creo que los lenguajes interpretados como Python, como JavaScript, como TypeScript, \[música\] van a seguir siendo muy importantes precisamente por su naturaleza interpretada, precisamente para no tener que estar descargándote un binario por cada plataforma diferente, precisamente por su portabilidad. Incluso Java, ¿eh?
+
+**12:41** · Que Java también se podría considerar medio interpretado por su máquina virtual. El potencial de estos lenguajes no es solamente que sean sencillos de entender, sino que los puedes ejecutar en un portátil, los puedes ejecutar en un móvil o los puedes ejecutar en la mayoría de dispositivos. Y Rust también, pero para Rust tienes que asegurarte de que lo compilas para Mac, de que lo compilas para Windows, de que lo compilas para ARM, para Intel y para diferentes arquitecturas.
+
+**13:03** · Por lo tanto, sigo pensando que los diferentes tipos de lenguajes van a acabar teniendo su naturaleza de uso preferida. \[música\] Ahora bien, sí que es cierto que habrá lenguajes que quizás tenían una barrera mucho más alta de entrada, como por ejemplo Rust, que con el auge de la inteligencia artificial ahora será mucho más fácil de \[música\] utilizar. Y yo creo que acabaremos viendo un auge de proyectos multilenguaje. Proyectos en los que habrá una parte escrita en Rust y quizá hay otra parte escrita en JavaScript porque se tiene que ejecutar en navegador.
+
+**13:30** · Todo ello sin estar tan preocupados de no, no, voy a hacerlo todo en un lenguaje de programación porque es el único programa que sé, sino, oye, voy a utilizar este lenguaje de programación porque es el programa \[música\] que se adecua mejor a las necesidades que yo tengo. Si quieres aprender por qué existen diferentes lenguajes de programación, te dejo por aquí un vídeo en el que hablo precisamente de esto, explicando las diferencias en la naturaleza de los lenguajes interpretados, los lenguajes compilados y diferentes lenguajes escritos en diferentes paradigmas.
+
+**13:56** · Sin mucho más, si este vídeo te ha parecido interesante, por favor, suscríbete y déjame un buen like y nos vemos en el siguiente con más informática. Hasta otra.

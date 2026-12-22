@@ -8,18 +8,12 @@ Host: "youtube.com "
 Etiquetas:
   - clippings
 Idiomas:
+  - Español
 tags:
+  - Entretenimiento/youtube/CaroPorDentro
 ---
 
-```cardlink
-url: https://www.youtube.com/watch?v=FmrUSc0NBdg
-title: "El Refrigerador que TODOS Compran (y el que Deberías Comprar)"
-description: "En este vídeo descubrimos qué refrigerador comprar y cuál evitar si quieres que te dure muchos años y no dispare la factura de la luz. Repasamos por qué la m..."
-host: www.youtube.com
-favicon: https://www.youtube.com/s/desktop/67a5d372/img/favicon_32x32.png
-image: https://i.ytimg.com/vi/FmrUSc0NBdg/maxresdefault.jpg
-```
-
+[Video](https://www.youtube.com/watch?v=FmrUSc0NBdg)
 
 Basado en el video, aquí tienes las seis recomendaciones clave para elegir un refrigerador eficiente y duradero:
 
